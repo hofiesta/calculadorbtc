@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora BTC (Euros)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .resultado {
+            background-color: #e9f7ef;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Lucro BTC (Euros)</h1>
+        
+        <label for="qtdBtc">Quantidade de BTC investida:</label>
+        <input type="number" id="qtdBtc" step="0.000001" value="0.03">
+        
+        <label for="precoCompra">Preço de compra (€):</label>
+        <input type="number" id="precoCompra" value="45000">
+        
+        <label for="precoVenda">Preço de venda (€):</label>
+        <input type="number" id="precoVenda" value="45500">
+        
+        <label for="taxas">Taxas (€):</label>
+        <input type="number" id="taxas" value="5">
+        
+        <button onclick="calcular()">Calcular Lucro</button>
+        
+        <div class="resultado" id="resultado">
+            <h3>Resultados:</h3>
+            <p id="valorCompra"></p>
+            <p id="valorVenda"></p>
+            <p id="lucroBruto"></p>
+            <p id="lucroLiquido"></p>
+        </div>
+    </div>
+
+    <script>
+        function formatarEuro(valor) {
+            return valor.toFixed(2).replace('.', ',') + ' €';
+        }
+
+        function calcular() {
+            // Obter valores dos inputs
+            const qtdBtc = parseFloat(document.getElementById('qtdBtc').value);
+            const precoCompra = parseFloat(document.getElementById('precoCompra').value);
+            const precoVenda = parseFloat(document.getElementById('precoVenda').value);
+            const taxas = parseFloat(document.getElementById('taxas').value);
+            
+            // Calcular
+            const valorCompra = qtdBtc * precoCompra;
+            const valorVenda = qtdBtc * precoVenda;
+            const lucroBruto = valorVenda - valorCompra;
+            const lucroLiquido = lucroBruto - taxas;
+            
+            // Exibir resultados (formatados em Euros)
+            document.getElementById('valorCompra').innerHTML = 
+                `<strong>Valor da compra:</strong> ${formatarEuro(valorCompra)}`;
+            document.getElementById('valorVenda').innerHTML = 
+                `<strong>Valor da venda:</strong> ${formatarEuro(valorVenda)}`;
+            document.getElementById('lucroBruto').innerHTML = 
+                `<strong>Lucro bruto:</strong> ${formatarEuro(lucroBruto)}`;
+            document.getElementById('lucroLiquido').innerHTML = 
+                `<strong>Lucro líquido:</strong> ${formatarEuro(lucroLiquido)}`;
+        }
+        
+        // Calcular automaticamente ao carregar a página
+        window.onload = calcular;
+    </script>
+</body>
+</html>
